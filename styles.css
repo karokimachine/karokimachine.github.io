@@ -1,0 +1,887 @@
+/* Shared styles for index, execute-loop, cure-yume-chan and timeline. Edit here to change all four pages. */
+html {
+  min-height: 100%;
+}
+
+/* Empty space that gives the page something to scroll through.
+   Put future sections (games, timeline, team) in here. */
+.runway {
+  height: 140vh;
+}
+
+/* Timeline page: the timeline lives on the card, in a box that scrolls on its own.
+   The line and dots are drawn in full, with no scroll animation. */
+/* .intro.intro-timeline (two classes) so these positions beat the general .intro rule further down */
+.intro.intro-timeline {
+  left: 18%;
+  width: 52%;
+  top: 20.5%;
+  bottom: 21.5%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 0.304cqw 1.2cqw 0.6cqw 0;
+  font-size: 0.952cqw;
+  /* Tight highlight instead of the wide white glow, so the text stays sharp */
+  text-shadow: 0 0.05cqw 0.1cqw rgba(255, 255, 255, 0.9);
+  scrollbar-width: thin;
+  scrollbar-color: #c5c9d0 rgba(255, 255, 255, 0.6);
+}
+
+.intro-timeline:focus-visible {
+  outline: 0.152cqw solid #163591;
+  outline-offset: 0.304cqw;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 3.4cqw;
+  font-weight: 600;
+}
+
+.tl-line {
+  position: absolute;
+  left: 0.896cqw;
+  top: 0;
+  bottom: 0;
+  width: 0.304cqw;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0.152cqw 0.152cqw 0 rgba(0, 0, 0, 0.35);
+}
+
+.tl-fill {
+  width: 100%;
+  height: 100%;
+  background: #163591;
+}
+
+.tl-entry {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0 0 1.1cqw;
+  padding: 0;
+  /* Body text under the blue headers: lighter than the default near-black */
+  color: #5a6372;
+  line-height: 1.6;
+}
+
+.tl-entry:last-child {
+  margin-bottom: 0.3cqw;
+}
+
+/* Dot on the main line: hollow until the line reaches it, then fills blue */
+.tl-dot {
+  position: absolute;
+  left: -3.048cqw;
+  top: 0;
+  width: 0.896cqw;
+  height: 0.896cqw;
+  box-sizing: content-box;
+  border: 0.248cqw solid #163591;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.tl-date {
+  margin: 0;
+  font-size: 0.8cqw;
+  letter-spacing: 0.1em;
+  color: #163591;
+}
+
+.tl-title {
+  margin: 0 0 0.3cqw;
+  font-size: 1.152cqw;
+  line-height: 1.3;
+  color: #163591;
+}
+
+.tl-entry p {
+  margin: 0 0 0.4cqw;
+}
+
+.tl-entry p:last-child {
+  margin-bottom: 0;
+}
+
+.tl-entry .tl-title:last-child {
+  margin-bottom: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Fallback grey, shown only if the background photo can't load */
+  background: linear-gradient(180deg, #e6e8ea 0%, #a9adb2 45%, #3f434a 100%);
+}
+
+/* Background photo, pinned behind everything and always filling the screen */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("bg.png") center / cover no-repeat;
+}
+
+/* Pinned to the screen and centred, so it stays put while the page scrolls */
+.stage {
+  position: fixed;
+  inset: 0;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The card: both images share this box, so the bubbles always line up with the banner */
+.card {
+  position: relative;
+  width: min(94vw, calc(94vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  /* Lets the intro text size itself relative to the card (cqw = 1% of card width) */
+  container-type: inline-size;
+  /* Slide in from the left, with a quick 0.2s fade while it travels */
+  opacity: 0;
+  transform: translateX(-100vw);
+  animation: slide-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards,
+             fade-in 0.2s ease-out 0.1s forwards;
+}
+
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* The four banner variants are stacked, with only one showing at a time.
+   They sit underneath every other asset on the card. */
+.banner-stack {
+  position: absolute;
+  inset: 0;
+  /* Soft drop shadow behind the card artwork. drop-shadow follows the artwork's shape
+     (transparent areas stay clear) and is sized in vmin so it scales with the screen.
+     It sits on the artwork only (not the whole card), so it can't smudge the text on top. */
+  filter: drop-shadow(0 1vmin 1.8vmin rgba(0, 0, 0, 0.35));
+}
+
+/* Hard cuts, no fades: thing_1, thing_2, thing_3, then the original thing,
+   half a second each (2 seconds per loop), repeating forever.
+
+   The images are layered in that order. thing_1 is always underneath, and each later
+   one switches on over the top and stays on until the loop restarts. That way something
+   is always showing, so a paused or throttled tab (switching to another site and back)
+   can never catch the card with a blank frame in between. */
+.banner-stack img {
+  /* Keep every layer ready to paint, so none has to be re-decoded when it appears */
+  will-change: opacity;
+}
+
+.banner-b,
+.banner-c,
+.banner-d {
+  opacity: 0;
+}
+
+.banner-b { animation: show-b 2s step-end infinite; }
+.banner-c { animation: show-c 2s step-end infinite; }
+.banner-d { animation: show-d 2s step-end infinite; }
+
+@keyframes show-b {
+  0%  { opacity: 0; }
+  25% { opacity: 1; }
+}
+
+@keyframes show-c {
+  0%  { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes show-d {
+  0%  { opacity: 0; }
+  75% { opacity: 1; }
+}
+
+/* Blurs only the banner (thing) in a soft circle centred on the intro text. It sits above the
+   banner stack but below the bubbles/traffic (z-index 1), so those stay sharp. The circle is
+   fully blurred in the middle (behind the text) and fades out smoothly towards its rim.
+   To adjust: change --blur-size (circle diameter), --blur-x / --blur-y (its centre, measured
+   from the card's top-left), or blur() for strength. */
+.text-blur {
+  --blur-size: 66cqw;
+  --blur-x: 41.5cqw;
+  --blur-y: 22cqw;
+  position: absolute;
+  z-index: 0;
+  width: var(--blur-size);
+  height: var(--blur-size);
+  left: calc(var(--blur-x) - var(--blur-size) / 2);
+  top: calc(var(--blur-y) - var(--blur-size) / 2);
+  backdrop-filter: blur(0.25cqw);
+  -webkit-backdrop-filter: blur(0.25cqw);
+  -webkit-mask-image: radial-gradient(circle closest-side, rgba(0,0,0,1) 55%, rgba(0,0,0,0.976) 59.5%, rgba(0,0,0,0.905) 64%, rgba(0,0,0,0.794) 68.5%, rgba(0,0,0,0.655) 73%, rgba(0,0,0,0.5) 77.5%, rgba(0,0,0,0.345) 82%, rgba(0,0,0,0.206) 86.5%, rgba(0,0,0,0.095) 91%, rgba(0,0,0,0.024) 95.5%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(circle closest-side, rgba(0,0,0,1) 55%, rgba(0,0,0,0.976) 59.5%, rgba(0,0,0,0.905) 64%, rgba(0,0,0,0.794) 68.5%, rgba(0,0,0,0.655) 73%, rgba(0,0,0,0.5) 77.5%, rgba(0,0,0,0.345) 82%, rgba(0,0,0,0.206) 86.5%, rgba(0,0,0,0.095) 91%, rgba(0,0,0,0.024) 95.5%, rgba(0,0,0,0) 100%);
+  pointer-events: none;
+  animation: text-dissolve 0.8s ease-in-out 0.7s both;
+}
+
+/* Buttons panel: all the buttons together in one row (centred), over the card artwork. */
+.navbar {
+  /* Tunable: how far the buttons are lifted (negative = lower) */
+  --btn-lift: 0.1cqw;
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  /* Along the bottom of the card; bottom sets the gap from the card's bottom edge */
+  bottom: 3%;
+  height: 4.27%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9cqw;
+  /* No strip behind the buttons: they sit straight on the card artwork.
+     The bar itself ignores the mouse, only the buttons and links inside are clickable. */
+  pointer-events: none;
+  animation: text-dissolve 0.8s ease-in-out 0.9s both;
+}
+
+.navbar a {
+  pointer-events: auto;
+}
+
+/* Subpages: the wrapper disappears, so the Home button joins the centred row of buttons. */
+.nav-left {
+  display: contents;
+}
+
+.nav {
+  display: flex;
+  gap: 0.9cqw;
+}
+
+/* Glossy silver rectangle button */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  top: calc(-1 * var(--btn-lift, 0cqw));
+  height: 1.9cqw;
+  padding: 0 1.2cqw;
+  border: 0;
+  border-radius: 0.1cqw;
+  /* Glossy silver: a gentle step from lighter to slightly deeper grey at the halfway line */
+  background: linear-gradient(180deg, #b9bdc3 0%, #a0a4aa 49.5%, #787c82 50.5%, #888c92 100%);
+  /* Faint rim plus the dark drop shadow */
+  box-shadow: inset 0 0 0 0.08cqw rgba(255, 255, 255, 0.6),
+              0.25cqw 0.25cqw 0 rgba(0, 0, 0, 0.55);
+  color: #15171a;
+  font-family: "Orbitron", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  font-weight: 600;
+  font-size: 1.1cqw;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-decoration: none;
+  text-shadow: 0 0.1cqw 0 rgba(255, 255, 255, 0.4);
+  transition: filter 0.15s ease-out, translate 0.1s ease-out;
+}
+
+/* Hard-edged gloss highlight across the top half: bright at the top, ending in a sharp line */
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0.12cqw;
+  right: 0.12cqw;
+  top: 0.12cqw;
+  height: calc(50% - 0.12cqw);
+  border-radius: 0.1cqw 0.1cqw 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  filter: brightness(1.06);
+}
+
+.btn:active {
+  translate: 0.12cqw 0.12cqw;
+}
+
+.btn:focus-visible {
+  outline: 0.15cqw solid #163591;
+  outline-offset: 0.2cqw;
+}
+
+/* Bubbles sit on top of the banner */
+.bubbles {
+  z-index: 1;
+  /* Fade in and float up, starting just as the banner settles */
+  animation: bubbles-dissolve 1.1s ease-in-out 0.35s both,
+             bubbles-float 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+/* Traffic layer: same box as the banner (the card), so no cropping or sizing needed.
+   It fades in and floats up, sitting above the bubbles and below the logo and text. */
+.traffic {
+  z-index: 1;
+}
+
+.traffic {
+  /* Nudges the whole image down a little. Uses the separate translate property so it doesn't clash with the float-in. */
+  translate: -8% 3%;
+  /* Shrinks the traffic light to 80% while the point at transform-origin stays put.
+     50% 100% = bottom edge, centre. Change 0.8 for size; change the origin if the light's
+     base isn't at the bottom-centre of the image. Uses the separate scale property so it
+     doesn't clash with the float-in animation. */
+  scale: 0.8;
+  transform-origin: 50% 100%;
+  /* Hard, unblurred dark shadow that follows the traffic light's shape, matching the kanji */
+  filter: drop-shadow(0.35cqw 0.35cqw 0 rgba(0, 0, 0, 0.55));
+  /* Quick fade, while it rises from the bottom with an elastic rebound */
+  animation: traffic-dissolve 0.35s ease-out 0.45s both,
+             traffic-float 1.5s linear 0.45s both;
+}
+
+@keyframes traffic-dissolve {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Rises from below, overshoots, then springs back and settles in a few shrinking bounces */
+@keyframes traffic-float {
+  0%   { transform: translateY(100%);  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  45%  { transform: translateY(-3%);   animation-timing-function: ease-in-out; }
+  62%  { transform: translateY(1.4%);  animation-timing-function: ease-in-out; }
+  77%  { transform: translateY(-0.6%); animation-timing-function: ease-in-out; }
+  90%  { transform: translateY(0.2%);  animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0); }
+}
+
+/* Logo sits above everything on the card; floats up a touch quicker than the bubbles */
+.logo {
+  z-index: 2;
+  /* Nudged up a little. Uses the separate translate property so it doesn't clash with the float-in. */
+  translate: -8% -55%;
+  animation: logo-dissolve 0.8s ease-in-out 0.5s both,
+             logo-float 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+@keyframes logo-dissolve {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes logo-float {
+  from { transform: translateY(3%); }
+  to   { transform: translateY(0); }
+}
+
+/* Intro text: sits just above the logo and scales with the card.
+   Its bottom edge is anchored above the top of the logo, so it grows upward. */
+.intro {
+  position: absolute;
+  z-index: 2;
+  left: 18.5%;
+  width: 38%;
+  bottom: 28.5%;
+  /* Left-aligned text in a narrower column, so it runs taller instead of wider */
+  text-align: left;
+  font-family: "Orbitron", "Eurostile", "Segoe UI", sans-serif;
+  font-weight: 600;
+  /* Orbitron is a wide face, so it runs a little smaller than the old serif */
+  font-size: 1.1cqw;
+  line-height: 1.5;
+  color: #5a6372;
+  /* Layered white glow plus a small offset drop shadow, so the text reads cleanly over the background */
+  text-shadow: 0 0.1cqw 0.2cqw #fff,
+               0 0 0.5cqw #fff,
+               0 0 1cqw rgba(255, 255, 255, 0.9),
+               0 0 1.6cqw rgba(255, 255, 255, 0.7);
+  /* The page's layers ignore the mouse; this text needs to be selectable and its link clickable */
+  pointer-events: auto;
+  animation: intro-dissolve 0.8s ease-in-out 0.7s both,
+             intro-float 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+/* Homepage only (the intro that follows the logo): nudged right of the shared position above */
+.logo + .intro {
+  left: 20.5%;
+}
+
+.intro p {
+  margin: 0 0 0.8cqw;
+}
+
+.intro p:last-child {
+  margin-bottom: 0;
+}
+
+.intro strong {
+  color: #163591;
+}
+
+/* CURE✚Yume-Chan♡ page: description and team list, in a box that scrolls on its own if it runs long */
+.intro.intro-yume {
+  left: 18%;
+  width: 52%;
+  /* Moved up from 20.5%. No scrollbar: the box is as tall as its content. */
+  top: 17%;
+  bottom: auto;
+  overflow: visible;
+  padding: 0.3cqw 1.2cqw 0.6cqw 0;
+  color: #5a6372;
+  font-size: 1.05cqw;
+  line-height: 1.55;
+  /* Tight highlight instead of the wide white glow, so the text stays sharp */
+  text-shadow: 0 0.05cqw 0.1cqw rgba(255, 255, 255, 0.9);
+}
+
+.intro-yume:focus-visible {
+  outline: 0.19cqw solid #163591;
+  outline-offset: 0.38cqw;
+}
+
+.team-heading {
+  margin: 5.4cqw 0 0.6cqw;
+  font-size: 1.3cqw;
+  line-height: 1.3;
+  color: #3a3f47;
+}
+
+/* Team members: a grid of little cards, in the same style as the old timeline cards */
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team li {
+  box-sizing: border-box;
+  padding: 0.8cqw 1cqw;
+  /* No white fill: the cards are see-through, with a thin dark grey outline instead */
+  background: transparent;
+  border: 0.15cqw solid #3a3f47;
+  border-radius: 0.5cqw;
+  box-shadow: none;
+  text-shadow: 0 0.05cqw 0.1cqw rgba(255, 255, 255, 0.9);
+}
+
+.team strong,
+.team span {
+  display: block;
+  color: #3a3f47;
+}
+
+.team span {
+  margin-top: 0.2cqw;
+  font-size: 0.9cqw;
+  line-height: 1.45;
+}
+
+/* execute-loop page: gif and itch.io embed sit above the text. There is no big logo on this page,
+   so the whole block can sit lower on the card. */
+.intro-game {
+  left: 17.3%;
+  /* Moved up from 22.5%: moves the gif, embed and text together */
+  bottom: 28.5%;
+  color: #5a6372;
+  font-size: 1.05cqw;
+}
+
+/* Text on its own is then shifted back down, so it sits lower than the gif and embed */
+.intro-game p {
+  position: relative;
+  top: 1.8cqw;
+}
+
+/* .intro prefix beats the general ".card img" rule, which would otherwise stretch the gif over the whole block */
+.intro .game-gif {
+  position: relative;
+  inset: auto;
+  top: -1.3cqw;
+  display: block;
+  width: auto;
+  height: auto;
+  /* Allowed to run wider than the text column, so it can be a big banner */
+  max-width: 50cqw;
+  max-height: 22cqw;
+  margin: 0 0 0.7cqw;
+}
+
+/* The embed is a fixed 552 x 167px; script.js scales it to fit this box */
+.itch-wrap {
+  position: relative;
+  top: -0.6cqw;
+  width: 31cqw;
+  aspect-ratio: 552 / 167;
+  margin: 0 0 1.3cqw;
+  overflow: hidden;
+}
+
+.itch-embed {
+  display: block;
+  width: 552px;
+  height: 167px;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.intro a {
+  color: #163591;
+  text-decoration: underline;
+}
+
+/* Site footer: a full-width blue bar after the scroll runway. It needs position + z-index
+   to paint above the fixed card. */
+.site-footer {
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  background: #16399d;
+  color: #fff;
+  text-align: center;
+  font-family: "Orbitron", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  font-weight: 600;
+  /* Scales with the screen so the whole line always fits on one row */
+  font-size: 0.7vw;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* Too narrow for one readable line: let it wrap instead of shrinking to nothing */
+@media (max-width: 900px) {
+  .site-footer {
+    font-size: 0.65rem;
+    white-space: normal;
+  }
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer .dot {
+  margin: 0 0.4em;
+  opacity: 0.7;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: none;
+}
+
+@keyframes intro-dissolve { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-float    { from { transform: translateY(3%); } to { transform: translateY(0); } }
+
+/* Kanji: a short, sharp drop that smacks down and stops dead */
+.kanji {
+  z-index: 2;
+  /* Hard, unblurred dark shadow (0 blur radius keeps the edge crisp) */
+  filter: drop-shadow(0.35cqw 0.35cqw 0 rgba(0, 0, 0, 0.55));
+  animation: kanji-smack 1.1s linear 0.2s both;
+}
+
+/* Drops in from the top, smacks down past its spot, then springs back and settles */
+@keyframes kanji-smack {
+  0%   { opacity: 0; transform: translateY(-35%);  animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  10%  { opacity: 1; }
+  32%  { opacity: 1; transform: translateY(4%);    animation-timing-function: ease-in-out; }
+  52%  { transform: translateY(-2.2%);             animation-timing-function: ease-in-out; }
+  70%  { transform: translateY(1%);                animation-timing-function: ease-in-out; }
+  86%  { transform: translateY(-0.35%);            animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes text-dissolve  { from { opacity: 0; } to { opacity: 1; } }
+
+/* Slow, even dissolve */
+@keyframes bubbles-dissolve {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Gentle upward drift */
+@keyframes bubbles-float {
+  from { transform: translateY(2.5%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes slide-in {
+  to { transform: translateX(0); }
+}
+
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+/* ---------- Phones (portrait): the card is turned 90 degrees ----------
+   The card is a 16:9 landscape picture, so on a tall, narrow screen it is rotated a quarter turn
+   clockwise to fill the height. Everything on the card is sized in cqw, so it all turns and
+   scales with it; the rules below only enlarge text and buttons so they stay readable.
+   Rotating clockwise puts the card's left edge at the top of the screen, so it slides in from the top.
+   (This block sits before the reduced-motion block on purpose, so that block can still win.) */
+@media (max-width: 900px) and (orientation: portrait) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Card size: big enough to cover the whole screen. The card's length runs down the screen and the
+     artwork band across it is about 42% of that length, so the length is the larger of the screen
+     height and 238vw (which makes the band reach both side edges). It is capped at 112% of the screen
+     height, so unusually wide windows don't crop the content too hard. */
+  .card {
+    --card-w: max(100vh, min(238vw, 112vh));
+    width: var(--card-w);
+    /* The stage is a flex box narrower than the card's length, so stop it shrinking the card */
+    flex: none;
+    rotate: 90deg;
+    /* Pin the card's top end to the top of the screen, so any overflow is cropped at the bottom */
+    translate: 0 calc((var(--card-w) - 100vh) / 2);
+    /* Starts above the screen (along the card's own x axis, which now points down) */
+    transform: translateX(-100vh);
+  }
+
+  @supports (height: 100dvh) {
+    .card {
+      --card-w: max(100dvh, min(238vw, 112dvh));
+      translate: 0 calc((var(--card-w) - 100dvh) / 2);
+      transform: translateX(-100dvh);
+    }
+  }
+
+  /* Buttons: two rows along the bottom of the screen, upright. The bar is turned back 90 degrees
+     anticlockwise about its top-left corner. It is 40cqw wide (across the artwork band, centred on
+     y 28.3) and 7cqw tall, and its bottom edge sits 2.5cqw above the bottom of the screen
+     (the card's own x runs down the screen, so that is x = 100% of the screen height - 9.5cqw). */
+  .navbar {
+    left: calc(100vh - 9.5cqw);
+    left: calc(100dvh - 9.5cqw);
+    top: 48.3cqw;
+    right: auto;
+    bottom: auto;
+    width: 40cqw;
+    height: 7cqw;
+    transform-origin: 0 0;
+    rotate: -90deg;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0.8cqw 0.7cqw;
+  }
+
+  /* Drop the three groups so all the buttons wrap together as two rows */
+  .nav {
+    display: contents;
+  }
+
+  .btn {
+    height: 3cqw;
+    padding: 0 0.7cqw;
+    font-size: 1.25cqw;
+    box-shadow: inset 0 0 0 0.1cqw rgba(255, 255, 255, 0.6),
+                0.3cqw 0.3cqw 0 rgba(0, 0, 0, 0.55);
+  }
+
+  /* Shared text size (homepage); the pages below override it */
+  .intro {
+    font-size: 1.5cqw;
+  }
+
+  /* Homepage layout on phones. Measurements are in cqw (1% of the card's width) in the card's own
+     un-rotated frame: x runs along the card (down the screen), y runs across it (right to left on screen).
+     The blue header band is x 0-15.5, y 6.8-49.75. The logo and text are counter-rotated 90 degrees
+     anticlockwise so they read upright, and are packed under the header. */
+
+  /* No traffic light on phones (.card img prefix: the general ".card img" rule would otherwise win) */
+  .card img.traffic {
+    display: none;
+  }
+
+  /* Kanji: turned upright and moved into the blue header.
+     transform-origin = the kanji's own centre; rotate/scale happen about it, then translate moves that
+     centre onto the middle of the header (7.75, 28.3). Change scale for size. */
+  .kanji {
+    transform-origin: 83.8cqw 16.9cqw;
+    rotate: -90deg;
+    scale: 1.5;
+    translate: -76.05cqw 11.4cqw;
+  }
+
+  /* Logo: same idea. Its origin is its centre before the old nudge (-8%, -55%) that the desktop
+     layout applies, which is replaced here; it lands just under the header, centred (20, 28.2).
+     Change scale (0.75) to make it larger or smaller. */
+  .logo {
+    transform-origin: 43.9cqw 44.64cqw;
+    rotate: -90deg;
+    scale: 0.75;
+    translate: -23.9cqw -16.44cqw;
+  }
+
+  /* Homepage text: an upright 37cqw-wide column under the logo. It is rotated about its top-left
+     corner, which sits at x 25 (below the logo), y 46.8 (the left edge on screen). */
+  .logo + .intro {
+    left: 25cqw;
+    top: 46.8cqw;
+    bottom: auto;
+    width: 37cqw;
+    transform-origin: 0 0;
+    rotate: -90deg;
+    font-size: 1.6cqw;
+    line-height: 1.45;
+  }
+
+  /* Yume, execute>loop and timeline pages: the content box is turned back 90 degrees anticlockwise (like
+     the homepage text), so it reads upright. Same rotate-about-top-left trick: the corner sits at
+     card x 19 (just under the header) and y 46.8 (the box's left edge on screen); the box is 37cqw
+     wide and runs down to just above the two rows of buttons. It scrolls on its own, upright, with
+     the scrollbar hidden. */
+  .intro.intro-yume,
+  .intro.intro-game,
+  .intro.intro-timeline {
+    left: 19cqw;
+    top: 46.8cqw;
+    bottom: auto;
+    width: 37cqw;
+    height: calc(100vh - 30.5cqw);
+    height: calc(100dvh - 30.5cqw);
+    box-sizing: border-box;
+    transform-origin: 0 0;
+    rotate: -90deg;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .intro.intro-yume::-webkit-scrollbar,
+  .intro.intro-game::-webkit-scrollbar,
+  .intro.intro-timeline::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* CURE✚Yume-Chan♡ text sizes */
+  .intro.intro-yume {
+    font-size: 1.6cqw;
+    padding: 0.4cqw 1.2cqw 1cqw 0;
+  }
+
+  .intro.intro-yume p {
+    margin-bottom: 1.2cqw;
+  }
+
+  .team-heading {
+    margin: 2cqw 0 1cqw;
+    font-size: 2.1cqw;
+  }
+
+  /* One column of cards: the upright box is narrow, so this gives the role text room */
+  .team {
+    grid-template-columns: 1fr;
+    gap: 1.4cqw;
+  }
+
+  .team li {
+    padding: 1.1cqw 1.4cqw;
+    border-width: 0.2cqw;
+    border-radius: 0.7cqw;
+  }
+
+  .team span {
+    margin-top: 0.3cqw;
+    font-size: 1.35cqw;
+  }
+
+  /* execute>loop: gif and itch.io embed shrink to fit the 37cqw column */
+  .intro.intro-game {
+    font-size: 1.6cqw;
+    padding: 0.4cqw 1.2cqw 1cqw 0;
+  }
+
+  .intro .game-gif {
+    max-width: 100%;
+    max-height: 30cqw;
+  }
+
+  .itch-wrap {
+    width: 100%;
+  }
+
+  /* Timeline: everything scaled up by the same 1.5x, so the line and dots still line up */
+  .intro.intro-timeline {
+    font-size: 1.5cqw;
+    padding: 0.45cqw 1.8cqw 0.9cqw 0;
+  }
+
+  .timeline {
+    padding-left: 5.1cqw;
+  }
+
+  .tl-line {
+    left: 1.344cqw;
+    width: 0.456cqw;
+  }
+
+  .tl-dot {
+    left: -4.572cqw;
+    width: 1.344cqw;
+    height: 1.344cqw;
+    border-width: 0.372cqw;
+  }
+
+  .tl-entry {
+    margin-bottom: 1.7cqw;
+  }
+
+  .tl-date {
+    font-size: 1.2cqw;
+  }
+
+  .tl-title {
+    margin-bottom: 0.45cqw;
+    font-size: 1.75cqw;
+  }
+
+  .tl-entry p {
+    margin-bottom: 0.6cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .banner-b,
+  .banner-c,
+  .banner-d,
+  .bubbles,
+  .traffic,
+  .logo,
+  .intro,
+  .navbar,
+  .text-blur,
+  .kanji {
+    animation: none;
+  }
+}

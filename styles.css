@@ -1,17 +1,14 @@
-/* Shared styles for index, execute-loop, cure-yume-chan and timeline. Edit here to change all four pages. */
+/* djxfdkjfdkf */
 html {
   min-height: 100%;
 }
 
-/* Empty space that gives the page something to scroll through.
-   Put future sections (games, timeline, team) in here. */
+/* put dat here */
 .runway {
   height: 140vh;
 }
 
-/* Timeline page: the timeline lives on the card, in a box that scrolls on its own.
-   The line and dots are drawn in full, with no scroll animation. */
-/* .intro.intro-timeline (two classes) so these positions beat the general .intro rule further down */
+/* iweor */
 .intro.intro-timeline {
   left: 18%;
   width: 52%;
@@ -22,7 +19,7 @@ html {
   overscroll-behavior: contain;
   padding: 0.304cqw 1.2cqw 0.6cqw 0;
   font-size: 0.952cqw;
-  /* Tight highlight instead of the wide white glow, so the text stays sharp */
+  /* asdkjfh */
   text-shadow: 0 0.05cqw 0.1cqw rgba(255, 255, 255, 0.9);
   scrollbar-width: thin;
   scrollbar-color: #c5c9d0 rgba(255, 255, 255, 0.6);
@@ -60,7 +57,7 @@ html {
   box-sizing: border-box;
   margin: 0 0 1.1cqw;
   padding: 0;
-  /* Body text under the blue headers */
+  /* qpwoei */
   color: #000;
   line-height: 1.6;
 }
@@ -69,7 +66,7 @@ html {
   margin-bottom: 0.3cqw;
 }
 
-/* Dot on the main line: hollow until the line reaches it, then fills blue */
+/* lskdjf */
 .tl-dot {
   position: absolute;
   left: -3.048cqw;
@@ -114,7 +111,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Background photo, pinned behind everything and always filling the screen */
+/* fjfjfjkd */
 body::before {
   content: "";
   position: fixed;
@@ -123,7 +120,7 @@ body::before {
   background: url("bg.png") center / cover no-repeat;
 }
 
-/* Pinned to the screen and centred, so it stays put while the page scrolls */
+/* hgjdksl */
 .stage {
   position: fixed;
   inset: 0;
@@ -135,14 +132,14 @@ body::before {
   pointer-events: none;
 }
 
-/* The card: both images share this box, so the bubbles always line up with the banner */
+/* xcmvnb */
 .card {
   position: relative;
   width: min(94vw, calc(94vh * 16 / 9));
   aspect-ratio: 16 / 9;
-  /* Lets the intro text size itself relative to the card (cqw = 1% of card width) */
+  /* owieur */
   container-type: inline-size;
-  /* Slide in from the left, with a quick 0.2s fade while it travels */
+  /* sdfsdf idk */
   opacity: 0;
   transform: translateX(-100vw);
   animation: slide-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards,
@@ -157,26 +154,17 @@ body::before {
   display: block;
 }
 
-/* The four banner variants are stacked, with only one showing at a time.
-   They sit underneath every other asset on the card. */
+/* blehh */
 .banner-stack {
   position: absolute;
   inset: 0;
-  /* Soft drop shadow behind the card artwork. drop-shadow follows the artwork's shape
-     (transparent areas stay clear) and is sized in vmin so it scales with the screen.
-     It sits on the artwork only (not the whole card), so it can't smudge the text on top. */
+  /* zzxqv */
   filter: drop-shadow(0 1vmin 1.8vmin rgba(0, 0, 0, 0.35));
 }
 
-/* Hard cuts, no fades: thing_1, thing_2, thing_3, then the original thing,
-   half a second each (2 seconds per loop), repeating forever.
-
-   The images are layered in that order. thing_1 is always underneath, and each later
-   one switches on over the top and stays on until the loop restarts. That way something
-   is always showing, so a paused or throttled tab (switching to another site and back)
-   can never catch the card with a blank frame in between. */
+/* djxfdkjfdkf */
 .banner-stack img {
-  /* Keep every layer ready to paint, so none has to be re-decoded when it appears */
+  /* put dat here */
   will-change: opacity;
 }
 
@@ -205,15 +193,15 @@ body::before {
   75% { opacity: 1; }
 }
 
-/* Buttons panel: all the buttons together in one row (centred), over the card artwork. */
+/* iweor */
 .navbar {
-  /* Tunable: how far the buttons are lifted (negative = lower) */
+  /* asdkjfh */
   --btn-lift: 0.1cqw;
   position: absolute;
   z-index: 3;
   left: 0;
   right: 0;
-  /* Along the bottom of the card; bottom sets the gap from the card's bottom edge */
+  /* qpwoei */
   bottom: 3%;
   height: 4.27%;
   box-sizing: border-box;
@@ -221,8 +209,7 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 0.9cqw;
-  /* No strip behind the buttons: they sit straight on the card artwork.
-     The bar itself ignores the mouse, only the buttons and links inside are clickable. */
+  /* lskdjf */
   pointer-events: none;
   animation: text-dissolve 0.8s ease-in-out 0.9s both;
 }
@@ -231,7 +218,7 @@ body::before {
   pointer-events: auto;
 }
 
-/* Subpages: the wrapper disappears, so the Home button joins the centred row of buttons. */
+/* fjfjfjkd */
 .nav-left {
   display: contents;
 }
@@ -241,7 +228,7 @@ body::before {
   gap: 0.9cqw;
 }
 
-/* Glossy silver rectangle button */
+/* hgjdksl */
 .btn {
   position: relative;
   isolation: isolate;
@@ -254,9 +241,9 @@ body::before {
   padding: 0 1.2cqw;
   border: 0;
   border-radius: 0.1cqw;
-  /* Glossy silver: a gentle step from lighter to slightly deeper grey at the halfway line */
+  /* xcmvnb */
   background: linear-gradient(180deg, #b9bdc3 0%, #a0a4aa 49.5%, #787c82 50.5%, #888c92 100%);
-  /* Faint rim plus the dark drop shadow */
+  /* owieur */
   box-shadow: inset 0 0 0 0.08cqw rgba(255, 255, 255, 0.6),
               0.25cqw 0.25cqw 0 rgba(0, 0, 0, 0.55);
   color: #15171a;
@@ -270,7 +257,7 @@ body::before {
   transition: filter 0.15s ease-out, translate 0.1s ease-out;
 }
 
-/* Hard-edged gloss highlight across the top half: bright at the top, ending in a sharp line */
+/* sdfsdf idk */
 .btn::before {
   content: "";
   position: absolute;
@@ -297,32 +284,25 @@ body::before {
   outline-offset: 0.2cqw;
 }
 
-/* Bubbles sit on top of the banner */
+/* blehh */
 .bubbles {
   z-index: 1;
-  /* Fade in and float up, starting just as the banner settles */
+  /* zzxqv */
   animation: bubbles-dissolve 1.1s ease-in-out 0.35s both,
              bubbles-float 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 
-/* Traffic layer: same box as the banner (the card), so no cropping or sizing needed.
-   It fades in and floats up, sitting above the bubbles and below the logo and text. */
+/* djxfdkjfdkf */
 .traffic {
   z-index: 1;
-}
-
-.traffic {
-  /* Nudges the whole image down a little. Uses the separate translate property so it doesn't clash with the float-in. */
+  /* put dat here */
   translate: -8% 3%;
-  /* Shrinks the traffic light to 80% while the point at transform-origin stays put.
-     50% 100% = bottom edge, centre. Change 0.8 for size; change the origin if the light's
-     base isn't at the bottom-centre of the image. Uses the separate scale property so it
-     doesn't clash with the float-in animation. */
+  /* iweor */
   scale: 0.8;
   transform-origin: 50% 100%;
-  /* Hard, unblurred dark shadow that follows the traffic light's shape, matching the kanji */
+  /* asdkjfh */
   filter: drop-shadow(0.35cqw 0.35cqw 0 rgba(0, 0, 0, 0.55));
-  /* Quick fade, while it rises from the bottom with an elastic rebound */
+  /* qpwoei */
   animation: traffic-dissolve 0.35s ease-out 0.45s both,
              traffic-float 1.5s linear 0.45s both;
 }
@@ -332,7 +312,7 @@ body::before {
   to   { opacity: 1; }
 }
 
-/* Rises from below, overshoots, then springs back and settles in a few shrinking bounces */
+/* lskdjf */
 @keyframes traffic-float {
   0%   { transform: translateY(100%);  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
   45%  { transform: translateY(-3%);   animation-timing-function: ease-in-out; }
@@ -342,10 +322,10 @@ body::before {
   100% { transform: translateY(0); }
 }
 
-/* Logo sits above everything on the card; floats up a touch quicker than the bubbles */
+/* fjfjfjkd */
 .logo {
   z-index: 2;
-  /* Nudged up a little. Uses the separate translate property so it doesn't clash with the float-in. */
+  /* hgjdksl */
   translate: -8% -55%;
   animation: logo-dissolve 0.8s ease-in-out 0.5s both,
              logo-float 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
@@ -361,39 +341,38 @@ body::before {
   to   { transform: translateY(0); }
 }
 
-/* The two-line logo is for phones only (see the phone block below) */
+/* xcmvnb */
 .card img.logo-stacked {
   display: none;
 }
 
-/* Intro text: sits just above the logo and scales with the card.
-   Its bottom edge is anchored above the top of the logo, so it grows upward. */
+/* owieur */
 .intro {
   position: absolute;
   z-index: 2;
   left: 18.5%;
   width: 38%;
   bottom: 28.5%;
-  /* Left-aligned text in a narrower column, so it runs taller instead of wider */
+  /* sdfsdf idk */
   text-align: left;
   font-family: "Orbitron", "Eurostile", "Segoe UI", sans-serif;
   font-weight: 600;
-  /* Orbitron is a wide face, so it runs a little smaller than the old serif */
+  /* blehh */
   font-size: 1.1cqw;
   line-height: 1.5;
   color: #000;
-  /* Layered white glow plus a small offset drop shadow, so the text reads cleanly over the background */
+  /* zzxqv */
   text-shadow: 0 0.1cqw 0.2cqw #fff,
                0 0 0.5cqw #fff,
                0 0 1cqw rgba(255, 255, 255, 0.9),
                0 0 1.6cqw rgba(255, 255, 255, 0.7);
-  /* The page's layers ignore the mouse; this text needs to be selectable and its link clickable */
+  /* djxfdkjfdkf */
   pointer-events: auto;
   animation: intro-dissolve 0.8s ease-in-out 0.7s both,
              intro-float 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
 }
 
-/* Homepage only (the intro that follows the logo): nudged right of the shared position above */
+/* put dat here */
 .logo + .intro {
   left: 20.5%;
 }
@@ -410,11 +389,11 @@ body::before {
   color: #163591;
 }
 
-/* CURE✚Yume-Chan♡ page: description and team list, in a box that scrolls on its own if it runs long */
+/* iweor */
 .intro.intro-yume {
   left: 18%;
   width: 52%;
-  /* Moved up from 20.5%. No scrollbar: the box is as tall as its content. */
+  /* asdkjfh */
   top: 17%;
   bottom: auto;
   overflow: visible;
@@ -422,7 +401,7 @@ body::before {
   color: #000;
   font-size: 1.05cqw;
   line-height: 1.55;
-  /* Tight highlight instead of the wide white glow, so the text stays sharp */
+  /* qpwoei */
   text-shadow: 0 0.05cqw 0.1cqw rgba(255, 255, 255, 0.9);
 }
 
@@ -438,7 +417,7 @@ body::before {
   color: #000;
 }
 
-/* Team members: a grid of little cards, in the same style as the old timeline cards */
+/* lskdjf */
 .team {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -451,7 +430,7 @@ body::before {
 .team li {
   box-sizing: border-box;
   padding: 0.8cqw 1cqw;
-  /* No white fill: the cards are see-through, with a thin dark grey outline instead */
+  /* fjfjfjkd */
   background: transparent;
   border: 0.15cqw solid #3a3f47;
   border-radius: 0.5cqw;
@@ -471,23 +450,22 @@ body::before {
   line-height: 1.45;
 }
 
-/* execute-loop page: gif and itch.io embed sit above the text. There is no big logo on this page,
-   so the whole block can sit lower on the card. */
+/* hgjdksl */
 .intro-game {
   left: 17.3%;
-  /* Moved up from 22.5%: moves the gif, embed and text together */
+  /* xcmvnb */
   bottom: 28.5%;
   color: #000;
   font-size: 1.05cqw;
 }
 
-/* Text on its own is then shifted back down, so it sits lower than the gif and embed */
+/* owieur */
 .intro-game p {
   position: relative;
-  top: 1.8cqw;
+  top: 0.6cqw;
 }
 
-/* .intro prefix beats the general ".card img" rule, which would otherwise stretch the gif over the whole block */
+/* sdfsdf idk */
 .intro .game-gif {
   position: relative;
   inset: auto;
@@ -495,13 +473,13 @@ body::before {
   display: block;
   width: auto;
   height: auto;
-  /* Allowed to run wider than the text column, so it can be a big banner */
+  /* blehh */
   max-width: 50cqw;
   max-height: 22cqw;
   margin: 0 0 0.7cqw;
 }
 
-/* The embed is a fixed 552 x 167px; script.js scales it to fit this box */
+/* zzxqv */
 .itch-wrap {
   position: relative;
   top: -0.6cqw;
@@ -524,8 +502,7 @@ body::before {
   text-decoration: underline;
 }
 
-/* Site footer: a full-width blue bar after the scroll runway. It needs position + z-index
-   to paint above the fixed card. */
+/* djxfdkjfdkf */
 .site-footer {
   position: relative;
   z-index: 5;
@@ -536,14 +513,14 @@ body::before {
   text-align: center;
   font-family: "Orbitron", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
   font-weight: 600;
-  /* Scales with the screen so the whole line always fits on one row */
+  /* put dat here */
   font-size: 0.7vw;
   line-height: 1.5;
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
 
-/* Too narrow for one readable line: let it wrap instead of shrinking to nothing */
+/* iweor */
 @media (max-width: 900px) {
   .site-footer {
     font-size: 0.65rem;
@@ -573,15 +550,15 @@ body::before {
 @keyframes intro-dissolve { from { opacity: 0; } to { opacity: 1; } }
 @keyframes intro-float    { from { transform: translateY(3%); } to { transform: translateY(0); } }
 
-/* Kanji: a short, sharp drop that smacks down and stops dead */
+/* asdkjfh */
 .kanji {
   z-index: 2;
-  /* Hard, unblurred dark shadow (0 blur radius keeps the edge crisp) */
+  /* qpwoei */
   filter: drop-shadow(0.35cqw 0.35cqw 0 rgba(0, 0, 0, 0.55));
   animation: kanji-smack 1.1s linear 0.2s both;
 }
 
-/* Drops in from the top, smacks down past its spot, then springs back and settles */
+/* lskdjf */
 @keyframes kanji-smack {
   0%   { opacity: 0; transform: translateY(-35%);  animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
   10%  { opacity: 1; }
@@ -594,13 +571,13 @@ body::before {
 
 @keyframes text-dissolve  { from { opacity: 0; } to { opacity: 1; } }
 
-/* Slow, even dissolve */
+/* fjfjfjkd */
 @keyframes bubbles-dissolve {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
-/* Gentle upward drift */
+/* hgjdksl */
 @keyframes bubbles-float {
   from { transform: translateY(2.5%); }
   to   { transform: translateY(0); }
@@ -614,31 +591,23 @@ body::before {
   to { opacity: 1; }
 }
 
-/* ---------- Phones (portrait): the card is turned 90 degrees ----------
-   The card is a 16:9 landscape picture, so on a tall, narrow screen it is rotated a quarter turn
-   clockwise to fill the height. Everything on the card is sized in cqw, so it all turns and
-   scales with it; the rules below only enlarge text and buttons so they stay readable.
-   Rotating clockwise puts the card's left edge at the top of the screen, so it slides in from the top.
-   (This block sits before the reduced-motion block on purpose, so that block can still win.) */
+/* xcmvnb */
 @media (max-width: 900px) and (orientation: portrait) {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
-  /* Card size: big enough to cover the whole screen. The card's length runs down the screen and the
-     artwork band across it is about 42% of that length, so the length is the larger of the screen
-     height and 238vw (which makes the band reach both side edges). It is capped at 112% of the screen
-     height, so unusually wide windows don't crop the content too hard. */
+  /* owieur */
   .card {
     --card-w: max(100vh, min(238vw, 112vh));
     width: var(--card-w);
-    /* The stage is a flex box narrower than the card's length, so stop it shrinking the card */
+    /* sdfsdf idk */
     flex: none;
     rotate: 90deg;
-    /* Pin the card's top end to the top of the screen, so any overflow is cropped at the bottom */
+    /* blehh */
     translate: 0 calc((var(--card-w) - 100vh) / 2);
-    /* Starts above the screen (along the card's own x axis, which now points down) */
+    /* zzxqv */
     transform: translateX(-100vh);
   }
 
@@ -650,10 +619,7 @@ body::before {
     }
   }
 
-  /* Buttons: two rows along the bottom of the screen, upright. The bar is turned back 90 degrees
-     anticlockwise about its top-left corner. It is 40cqw wide (across the artwork band, centred on
-     y 28.3) and 7cqw tall, and its bottom edge sits 2.5cqw above the bottom of the screen
-     (the card's own x runs down the screen, so that is x = 100% of the screen height - 9.5cqw). */
+  /* djxfdkjfdkf */
   .navbar {
     left: calc(100vh - 9.5cqw);
     left: calc(100dvh - 9.5cqw);
@@ -669,7 +635,7 @@ body::before {
     gap: 0.8cqw 0.7cqw;
   }
 
-  /* Drop the three groups so all the buttons wrap together as two rows */
+  /* put dat here */
   .nav {
     display: contents;
   }
@@ -682,23 +648,17 @@ body::before {
                 0.3cqw 0.3cqw 0 rgba(0, 0, 0, 0.55);
   }
 
-  /* Shared text size (homepage); the pages below override it */
+  /* iweor */
   .intro {
     font-size: 1.5cqw;
   }
 
-  /* Homepage layout on phones. Measurements are in cqw (1% of the card's width) in the card's own
-     un-rotated frame: x runs along the card (down the screen), y runs across it (right to left on screen).
-     The blue header band is x 0-15.5, y 6.8-49.75. The logo and text are counter-rotated 90 degrees
-     anticlockwise so they read upright, and are packed under the header. */
-
-  /* No traffic light on phones (.card img prefix: the general ".card img" rule would otherwise win) */
+  /* asdkjfh */
   .card img.traffic {
     display: none;
   }
 
-  /* Kanji: turned upright, centred in the middle of the blue header (7.75, 28.3).
-     transform-origin = the kanji's own centre. Change scale for size. */
+  /* qpwoei */
   .kanji {
     transform-origin: 83.8cqw 16.9cqw;
     rotate: -90deg;
@@ -706,7 +666,7 @@ body::before {
     translate: -76.05cqw 7.1cqw;
   }
 
-  /* Swap the one-line logo for the two-line one */
+  /* lskdjf */
   .card img.logo-wide {
     display: none;
   }
@@ -715,9 +675,7 @@ body::before {
     display: block;
   }
 
-  /* Logo: turned upright. Its origin is its centre before the old nudge (-8%, -55%) that the desktop
-     layout applies, which is replaced here; it lands just under the blue header, centred (22, 28.2).
-     Change scale (0.9) to make it larger or smaller. */
+  /* fjfjfjkd */
   .logo {
     transform-origin: 43.9cqw 44.64cqw;
     rotate: -90deg;
@@ -725,8 +683,7 @@ body::before {
     translate: -21.9cqw -16.44cqw;
   }
 
-  /* Homepage text: an upright, centre-aligned 37cqw-wide column under the logo. It is rotated about its top-left
-     corner, which sits at x 30 (below the logo), y 46.8 (the left edge on screen). */
+  /* hgjdksl */
   .logo + .intro {
     left: 30cqw;
     top: 46.8cqw;
@@ -739,11 +696,7 @@ body::before {
     text-align: center;
   }
 
-  /* Yume, execute>loop and timeline pages: the content box is turned back 90 degrees anticlockwise (like
-     the homepage text), so it reads upright. Same rotate-about-top-left trick: the corner sits at
-     card x 19 (just under the header) and y 46.8 (the box's left edge on screen); the box is 37cqw
-     wide and runs down to just above the two rows of buttons. It scrolls on its own, upright, with
-     the scrollbar hidden. */
+  /* xcmvnb */
   .intro.intro-yume,
   .intro.intro-game,
   .intro.intro-timeline {
@@ -768,7 +721,7 @@ body::before {
     display: none;
   }
 
-  /* CURE✚Yume-Chan♡ text sizes */
+  /* owieur */
   .intro.intro-yume {
     font-size: 1.6cqw;
     padding: 0.4cqw 1.2cqw 1cqw 0;
@@ -783,7 +736,7 @@ body::before {
     font-size: 2.1cqw;
   }
 
-  /* One column of cards: the upright box is narrow, so this gives the role text room */
+  /* sdfsdf idk */
   .team {
     grid-template-columns: 1fr;
     gap: 1.4cqw;
@@ -800,7 +753,7 @@ body::before {
     font-size: 1.35cqw;
   }
 
-  /* execute>loop: gif and itch.io embed shrink to fit the 37cqw column */
+  /* blehh */
   .intro.intro-game {
     font-size: 1.6cqw;
     padding: 0.4cqw 1.2cqw 1cqw 0;
@@ -815,7 +768,7 @@ body::before {
     width: 100%;
   }
 
-  /* Timeline: everything scaled up by the same 1.5x, so the line and dots still line up */
+  /* zzxqv */
   .intro.intro-timeline {
     font-size: 1.5cqw;
     padding: 0.45cqw 1.8cqw 0.9cqw 0;
@@ -874,20 +827,18 @@ body::before {
   }
 }
 
-/* Blue buttons (Discord and Itch.io) */
+/* djxfdkjfdkf */
 .btn-aqua {
   background: linear-gradient(180deg, #2c52b6 0%, #1e44ab 49.5%, #143492 50.5%, #173ca5 100%);
   color: #fff;
   text-shadow: 0 0.1cqw 0 rgba(0, 0, 0, 0.45);
 }
 
-/* Social icons: a vertical column, halfway down the right edge of the card.
-   A bigger right value moves it further left. */
+/* put dat here */
 .navbar .socials {
   position: absolute;
   flex-direction: column;
-  /* -24.04cqw is the card's middle, measured from the top of the button bar.
-     A number closer to zero moves the column down. */
+  /* iweor */
   top: -12cqw;
   translate: 0 -50%;
   right: 2.5cqw;
@@ -898,11 +849,11 @@ body::before {
   height: 2.8cqw;
   padding: 0;
   font-size: 1.75cqw;
-  /* Lighter silver than the other buttons */
+  /* asdkjfh */
   background: linear-gradient(180deg, #eef0f3 0%, #dde0e4 49.5%, #c6c9ce 50.5%, #d3d6da 100%);
 }
 
-/* Phones: the icons wrap onto their own line, and the button area grows to fit */
+/* qpwoei */
 @media (max-width: 900px) and (orientation: portrait) {
   .navbar.has-socials {
     bottom: auto;

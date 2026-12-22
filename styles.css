@@ -60,8 +60,8 @@ html {
   box-sizing: border-box;
   margin: 0 0 1.1cqw;
   padding: 0;
-  /* Body text under the blue headers: lighter than the default near-black */
-  color: #5a6372;
+  /* Body text under the blue headers */
+  color: #000;
   line-height: 1.6;
 }
 
@@ -112,8 +112,6 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  /* Fallback grey, shown only if the background photo can't load */
-  background: linear-gradient(180deg, #e6e8ea 0%, #a9adb2 45%, #3f434a 100%);
 }
 
 /* Background photo, pinned behind everything and always filling the screen */
@@ -205,29 +203,6 @@ body::before {
 @keyframes show-d {
   0%  { opacity: 0; }
   75% { opacity: 1; }
-}
-
-/* Blurs only the banner (thing) in a soft circle centred on the intro text. It sits above the
-   banner stack but below the bubbles/traffic (z-index 1), so those stay sharp. The circle is
-   fully blurred in the middle (behind the text) and fades out smoothly towards its rim.
-   To adjust: change --blur-size (circle diameter), --blur-x / --blur-y (its centre, measured
-   from the card's top-left), or blur() for strength. */
-.text-blur {
-  --blur-size: 66cqw;
-  --blur-x: 41.5cqw;
-  --blur-y: 22cqw;
-  position: absolute;
-  z-index: 0;
-  width: var(--blur-size);
-  height: var(--blur-size);
-  left: calc(var(--blur-x) - var(--blur-size) / 2);
-  top: calc(var(--blur-y) - var(--blur-size) / 2);
-  backdrop-filter: blur(0.25cqw);
-  -webkit-backdrop-filter: blur(0.25cqw);
-  -webkit-mask-image: radial-gradient(circle closest-side, rgba(0,0,0,1) 55%, rgba(0,0,0,0.976) 59.5%, rgba(0,0,0,0.905) 64%, rgba(0,0,0,0.794) 68.5%, rgba(0,0,0,0.655) 73%, rgba(0,0,0,0.5) 77.5%, rgba(0,0,0,0.345) 82%, rgba(0,0,0,0.206) 86.5%, rgba(0,0,0,0.095) 91%, rgba(0,0,0,0.024) 95.5%, rgba(0,0,0,0) 100%);
-  mask-image: radial-gradient(circle closest-side, rgba(0,0,0,1) 55%, rgba(0,0,0,0.976) 59.5%, rgba(0,0,0,0.905) 64%, rgba(0,0,0,0.794) 68.5%, rgba(0,0,0,0.655) 73%, rgba(0,0,0,0.5) 77.5%, rgba(0,0,0,0.345) 82%, rgba(0,0,0,0.206) 86.5%, rgba(0,0,0,0.095) 91%, rgba(0,0,0,0.024) 95.5%, rgba(0,0,0,0) 100%);
-  pointer-events: none;
-  animation: text-dissolve 0.8s ease-in-out 0.7s both;
 }
 
 /* Buttons panel: all the buttons together in one row (centred), over the card artwork. */
@@ -386,6 +361,11 @@ body::before {
   to   { transform: translateY(0); }
 }
 
+/* The two-line logo is for phones only (see the phone block below) */
+.card img.logo-stacked {
+  display: none;
+}
+
 /* Intro text: sits just above the logo and scales with the card.
    Its bottom edge is anchored above the top of the logo, so it grows upward. */
 .intro {
@@ -401,7 +381,7 @@ body::before {
   /* Orbitron is a wide face, so it runs a little smaller than the old serif */
   font-size: 1.1cqw;
   line-height: 1.5;
-  color: #5a6372;
+  color: #000;
   /* Layered white glow plus a small offset drop shadow, so the text reads cleanly over the background */
   text-shadow: 0 0.1cqw 0.2cqw #fff,
                0 0 0.5cqw #fff,
@@ -439,7 +419,7 @@ body::before {
   bottom: auto;
   overflow: visible;
   padding: 0.3cqw 1.2cqw 0.6cqw 0;
-  color: #5a6372;
+  color: #000;
   font-size: 1.05cqw;
   line-height: 1.55;
   /* Tight highlight instead of the wide white glow, so the text stays sharp */
@@ -455,7 +435,7 @@ body::before {
   margin: 5.4cqw 0 0.6cqw;
   font-size: 1.3cqw;
   line-height: 1.3;
-  color: #3a3f47;
+  color: #000;
 }
 
 /* Team members: a grid of little cards, in the same style as the old timeline cards */
@@ -482,7 +462,7 @@ body::before {
 .team strong,
 .team span {
   display: block;
-  color: #3a3f47;
+  color: #000;
 }
 
 .team span {
@@ -497,7 +477,7 @@ body::before {
   left: 17.3%;
   /* Moved up from 22.5%: moves the gif, embed and text together */
   bottom: 28.5%;
-  color: #5a6372;
+  color: #000;
   font-size: 1.05cqw;
 }
 
@@ -717,30 +697,38 @@ body::before {
     display: none;
   }
 
-  /* Kanji: turned upright and moved into the blue header.
-     transform-origin = the kanji's own centre; rotate/scale happen about it, then translate moves that
-     centre onto the middle of the header (7.75, 28.3). Change scale for size. */
+  /* Kanji: turned upright, centred in the middle of the blue header (7.75, 28.3).
+     transform-origin = the kanji's own centre. Change scale for size. */
   .kanji {
     transform-origin: 83.8cqw 16.9cqw;
     rotate: -90deg;
     scale: 1.5;
-    translate: -76.05cqw 11.4cqw;
+    translate: -76.05cqw 7.1cqw;
   }
 
-  /* Logo: same idea. Its origin is its centre before the old nudge (-8%, -55%) that the desktop
-     layout applies, which is replaced here; it lands just under the header, centred (20, 28.2).
-     Change scale (0.75) to make it larger or smaller. */
+  /* Swap the one-line logo for the two-line one */
+  .card img.logo-wide {
+    display: none;
+  }
+
+  .card img.logo-stacked {
+    display: block;
+  }
+
+  /* Logo: turned upright. Its origin is its centre before the old nudge (-8%, -55%) that the desktop
+     layout applies, which is replaced here; it lands just under the blue header, centred (22, 28.2).
+     Change scale (0.9) to make it larger or smaller. */
   .logo {
     transform-origin: 43.9cqw 44.64cqw;
     rotate: -90deg;
-    scale: 0.75;
-    translate: -23.9cqw -16.44cqw;
+    scale: 0.9;
+    translate: -21.9cqw -16.44cqw;
   }
 
-  /* Homepage text: an upright 37cqw-wide column under the logo. It is rotated about its top-left
-     corner, which sits at x 25 (below the logo), y 46.8 (the left edge on screen). */
+  /* Homepage text: an upright, centre-aligned 37cqw-wide column under the logo. It is rotated about its top-left
+     corner, which sits at x 30 (below the logo), y 46.8 (the left edge on screen). */
   .logo + .intro {
-    left: 25cqw;
+    left: 30cqw;
     top: 46.8cqw;
     bottom: auto;
     width: 37cqw;
@@ -748,6 +736,7 @@ body::before {
     rotate: -90deg;
     font-size: 1.6cqw;
     line-height: 1.45;
+    text-align: center;
   }
 
   /* Yume, execute>loop and timeline pages: the content box is turned back 90 degrees anticlockwise (like
@@ -880,8 +869,61 @@ body::before {
   .logo,
   .intro,
   .navbar,
-  .text-blur,
   .kanji {
     animation: none;
+  }
+}
+
+/* Blue buttons (Discord and Itch.io) */
+.btn-aqua {
+  background: linear-gradient(180deg, #2c52b6 0%, #1e44ab 49.5%, #143492 50.5%, #173ca5 100%);
+  color: #fff;
+  text-shadow: 0 0.1cqw 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Social icons: a vertical column, halfway down the right edge of the card.
+   A bigger right value moves it further left. */
+.navbar .socials {
+  position: absolute;
+  flex-direction: column;
+  /* -24.04cqw is the card's middle, measured from the top of the button bar.
+     A number closer to zero moves the column down. */
+  top: -12cqw;
+  translate: 0 -50%;
+  right: 2.5cqw;
+}
+
+.socials .btn {
+  width: 3cqw;
+  height: 2.8cqw;
+  padding: 0;
+  font-size: 1.75cqw;
+  /* Lighter silver than the other buttons */
+  background: linear-gradient(180deg, #eef0f3 0%, #dde0e4 49.5%, #c6c9ce 50.5%, #d3d6da 100%);
+}
+
+/* Phones: the icons wrap onto their own line, and the button area grows to fit */
+@media (max-width: 900px) and (orientation: portrait) {
+  .navbar.has-socials {
+    bottom: auto;
+    height: 11.7cqw;
+    left: calc(100vh - 14.2cqw);
+    left: calc(100dvh - 14.2cqw);
+  }
+
+  .navbar .socials {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    translate: none;
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  .socials .btn {
+    width: 4.2cqw;
+    height: 3.9cqw;
+    font-size: 2.3cqw;
   }
 }
